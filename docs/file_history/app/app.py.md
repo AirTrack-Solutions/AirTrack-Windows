@@ -1,6 +1,6 @@
 # File History: app/app.py
 Journal Revision: 1
-Last Updated: 2026-11-28 Australia/Sydney
+Last Updated: 2026-12-03
 
 ## Current State
 The native Windows restore handler now targets the installer’s MariaDB client and reports success only after the import exits successfully. Windows 1.1.4 is built and installed on Hayley. Hayley was recovered onto a separate verified database. The Windows candidate now rejects non-native or incomplete dumps before opening MariaDB, and uses the bundled dump tool for native backups.
@@ -53,3 +53,5 @@ Run a full isolated installer/service-mode test when planned.
 - 2026-11-28 — Guard the native Windows Restore Backup route before spawning MariaDB. Check the first four header lines for a Win64 MariaDB dump marker and the last non-blank line for the dump completion footer, on the same open file passed to MariaDB. Server and incomplete SQL surface an explanatory UI message without any import. Native Backup DB uses installer mariadb-dump.exe and the configured separate host/port with credentials in the child environment. Streams into an exclusive .sql.incomplete and publishes the .sql only after dump and photo companion succeed. Regression harness passed for lower-privileged 33328 config, server/incomplete block, native restore, success and photo-failure publication. Windows build and deployed end-to-end test pending. This is a compatibility guard, not an SQL sandbox or a general cross-platform importer. Recover by reverting scoped app changes; do not manually rename incomplete files.
 
 - 2026-11-28 — Added a positive backup notification after publication succeeds. The Cockpit template renders the actual flash result after redirect. Python and Jinja parse passed.
+
+- 2026-12-03 — Fast-forwarded to the upstream native restore implementation, which already includes the local MariaDB path, credentials transport and post-success logging, plus the native dump guard. Preserved installer promotion history and archived local candidates, prior installer backups and tracked patch at /home/trevor/docker/AirTrack/windows-reconcile-20261203.3iUuu7. Python parsing and the expected restore helpers passed verification. No installer build, active Workshop binary replacement or live restore. To recover the pre-sync files, use the archived originals and patch.
