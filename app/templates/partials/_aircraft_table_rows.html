@@ -1,3 +1,4 @@
+{% from 'partials/_aircraft_type_cell.html' import aircraft_type_cell %}
 <!--
   AirTrack 1.0.0
   Copyright (c) 2025 Trevor (“Subhuti”). All rights reserved.
@@ -12,7 +13,7 @@
             <td title="{{ a['AirlineName'] or '—' }}">{{ a['AirlineName'] or '—' }}</td>
             <td title="{{ a['FlightNumber'] or '—' }}">{{ a['FlightNumber'] or '—' }}</td>
             <td title="{{ a['Registration'] or '—' }}">{{ a['Registration'] or '—' }}</td>
-            <td title="{{ a['Aircraft_Type'] or '—' }}">{{ a['Aircraft_Type'] or '—' }}</td>
+            {{ aircraft_type_cell(a['Aircraft_Type'], '—') }}
 
             <!-- Departure -->
             <td title="{{ a['Departure'] | airport if a['Departure'] else '—' }}">

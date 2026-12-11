@@ -1,3 +1,4 @@
+{% from 'partials/_aircraft_type_cell.html' import aircraft_type_cell %}
 <!--
   AirTrack 1.0.0
   Copyright (c) 2025 Trevor (“Subhuti”). All rights reserved.
@@ -74,7 +75,7 @@ First aircraft Country_Flag: "{{ aircraft_list[0].get('Country_Flag', 'NOT_FOUND
             <td>{{ a["AirlineName"] }}</td>
             <td>{{ a["FlightNumber"] }}</td>
             <td>{{ a["Registration"] }}</td>
-            <td>{{ a["Aircraft_Type"] }}</td>
+            {{ aircraft_type_cell(a['Aircraft_Type'], '—') }}
             <td title="{{ a['Departure'] | airport if a['Departure'] else '—' }}">{{ a['Departure'] | airport if a['Departure'] else "—" }}</td>
             <td title="{{ a['Arrival']   | airport if a['Arrival']   else '—' }}">{{ a['Arrival']   | airport if a['Arrival']   else "—" }}</td>
             <td>{{ a["Category"] or "N/A" }}</td>
@@ -136,5 +137,6 @@ total_pages %}
   </div>
   {% endif %}
 <script src="{{ url_for('static', filename='js/theme_loader.js') }}"></script>
+<script src="{{ url_for('static', filename='js/airport_tooltip.js') }}"></script>
 </body>
 </html>

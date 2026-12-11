@@ -1,3 +1,4 @@
+{% from 'partials/_aircraft_type_cell.html' import aircraft_type_cell %}
 <!--
   AirTrack 1.0.0
   Copyright (c) 2025 Trevor (“Subhuti”). All rights reserved.
@@ -60,7 +61,7 @@
                 <td title="{{ a['AirlineName'] or '' }}">{{ a['AirlineName'] or '—' }}</td>
                 <td title="{{ a['FlightNumber'] or '' }}">{{ a['FlightNumber'] or '—' }}</td>
                 <td title="{{ a['Registration'] or '' }}">{{ a['Registration'] or '—' }}</td>
-                <td title="{{ a['Aircraft_Type'] or '' }}">{{ a['Aircraft_Type'] or '—' }}</td>
+                {{ aircraft_type_cell(a['Aircraft_Type']) }}
                 <td title="{{ a['Departure'] | airport if a['Departure'] else '' }}">{{ a['Departure'] | airport if a['Departure'] else '—' }}</td>
                 <td title="{{ a['Arrival'] | airport if a['Arrival'] else '' }}">{{ a['Arrival'] | airport if a['Arrival'] else '—' }}</td>
                 <td>{{ a['First_Sighted_Display'] or '—' }}</td>
@@ -221,6 +222,7 @@ $(document).ready(function () {
 
 {% include 'footer.html' %}
 <script src="{{ url_for('static', filename='js/theme_loader.js') }}"></script>
+<script src="{{ url_for('static', filename='js/airport_tooltip.js') }}"></script>
 
 </body>
 </html>
